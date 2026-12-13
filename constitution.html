@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#322542">
+  <meta name="robots" content="noindex">
+  <title>Конституция Республики Казахстан · Qazaq Play</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/lesson.css">
+  <script src="intro.js" defer></script>
+  <script src="lesson.js" defer></script>
+</head>
+<body class="min-h-screen">
+  <div class="spectrum" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="page-shell lesson-header">
+      <span class="brand">Qazaq <span>Play</span></span>
+      <a class="lesson-back" href="index.html#directions">К направлениям</a>
+    </div>
+  </header>
+
+  <div id="lesson-status" class="page-shell world-section">
+    <p role="status">Для занятий нужно сохранённое имя.</p>
+    <a class="map-link inline-flex items-center gap-2.5" href="index.html?lesson=constitution#intro-form">К знакомству с Барысом</a>
+    <noscript><p>Для занятий включи JavaScript.</p></noscript>
+  </div>
+
+  <main class="page-shell lesson-page" data-learning-page="constitution" data-lesson-bank="data/constitution.json" hidden>
+    <header class="lesson-banner">
+      <img src="assets/grammar.jpg" alt="">
+      <div class="lesson-banner-copy">
+        <p lang="kk">Қазақстан Республикасының Конституциясы</p>
+        <h1>Конституция Республики Казахстан</h1>
+      </div>
+    </header>
+
+    <p id="quiz-loading" role="status">Загружаем урок…</p>
+    <div id="quiz-content" class="lesson-content" hidden>
+      <div class="lesson-summary">
+        <span id="quiz-topic"></span>
+        <span id="quiz-progress" role="status"></span>
+      </div>
+      <p id="quiz-storage-status" role="status" hidden></p>
+
+      <form id="quiz-form">
+        <fieldset id="quiz-fieldset">
+          <legend id="quiz-question"></legend>
+          <div id="quiz-options" class="lesson-options"></div>
+        </fieldset>
+        <button id="quiz-check" class="lesson-button" type="submit" disabled>Проверить ответ</button>
+      </form>
+
+      <section id="quiz-feedback" class="lesson-feedback" aria-labelledby="quiz-result" hidden>
+        <div class="lesson-guide">
+          <img src="assets/guide.png" alt="Барыс, снежный барс с фонарём">
+        </div>
+        <div class="lesson-explanation">
+          <p class="lesson-speaker">Барыс</p>
+          <h2 id="quiz-result" tabindex="-1"></h2>
+          <p id="quiz-reason"></p>
+          <ul id="quiz-explanation"></ul>
+          <p><strong>Как запомнить:</strong> <span id="quiz-association"></span></p>
+          <button id="quiz-retry" class="lesson-button" type="button" hidden>Попробовать ещё раз</button>
+          <button id="quiz-next" class="lesson-button" type="button" hidden>Следующий вопрос</button>
+        </div>
+      </section>
+
+      <details class="lesson-history">
+        <summary id="quiz-history-title">Мои ошибки</summary>
+        <p id="quiz-history-empty">Пока ошибок нет.</p>
+        <ul id="quiz-history"></ul>
+      </details>
+      <p class="lesson-source"><a id="quiz-source" rel="noreferrer"></a> · <span id="quiz-source-date"></span></p>
+    </div>
+  </main>
+</body>
+</html>

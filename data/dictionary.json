@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "kazakh": "Уақыт",
+    "translationsRu": [
+      "Время"
+    ]
+  },
+  {
+    "id": 2,
+    "kazakh": "Сағат",
+    "translationsRu": [
+      "Часы",
+      "час"
+    ]
+  },
+  {
+    "id": 3,
+    "kazakh": "Қанша",
+    "translationsRu": [
+      "Сколько"
+    ]
+  },
+  {
+    "id": 4,
+    "kazakh": "Неше",
+    "translationsRu": [
+      "Сколько"
+    ]
+  },
+  {
+    "id": 5,
+    "kazakh": "Болу",
+    "translationsRu": [
+      "Быть",
+      "становиться"
+    ]
+  },
+  {
+    "id": 6,
+    "kazakh": "Болды",
+    "translationsRu": [
+      "Было",
+      "стало"
+    ]
+  },
+  {
+    "id": 7,
+    "kazakh": "Уақыт қанша?",
+    "translationsRu": [
+      "Сколько времени?"
+    ]
+  },
+  {
+    "id": 8,
+    "kazakh": "Сағат қанша?",
+    "translationsRu": [
+      "Который час?"
+    ]
+  },
+  {
+    "id": 9,
+    "kazakh": "Сағат неше?",
+    "translationsRu": [
+      "Который час?"
+    ]
+  },
+  {
+    "id": 10,
+    "kazakh": "Сағат қанша болды?",
+    "translationsRu": [
+      "Который час?"
+    ]
+  }
+]
