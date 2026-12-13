@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2e101c">
+  <meta name="theme-color" content="#e9dfef">
   <meta name="robots" content="noindex">
   <title>Напиши слово · Qazaq Play</title>
   <link rel="stylesheet" href="assets/styles.css">
@@ -33,16 +33,17 @@
 
     <div id="word-game" hidden>
       <section class="game-summary" aria-label="Статистика игры">
-        <dl class="game-counters">
+        <dl class="study-counters">
           <div><dt>Всего заданий</dt><dd id="game-total">0</dd></div>
-          <div><dt>Выполнено заданий</dt><dd id="game-completed">0</dd></div>
+          <div><dt>Изучено заданий</dt><dd id="game-completed">0</dd></div>
           <div><dt>Осталось заданий</dt><dd id="game-remaining">0</dd></div>
-          <div><dt>Количество ошибок</dt><dd id="game-errors">0</dd></div>
-          <div><dt>Использовано подсказок</dt><dd id="game-hints">0</dd></div>
+          <div class="study-errors"><dt>Количество ошибок</dt><dd id="game-errors">0</dd></div>
+          <div><dt>Процент прохождения</dt><dd id="game-percent">0%</dd></div>
+          <div class="study-hints"><dt>Использовано подсказок</dt><dd id="game-hints">0</dd></div>
         </dl>
-        <progress id="game-progress" class="game-progress" aria-label="Выполнено заданий" max="1" value="0"></progress>
+        <progress id="game-progress" class="study-progress" aria-label="Изучено заданий" max="1" value="0"></progress>
       </section>
-      <p id="game-storage-status" class="game-status" role="status" hidden></p>
+      <p id="game-storage-status" class="study-notice" role="status" hidden></p>
 
       <div class="game-layout">
         <section id="game-board" class="game-board" aria-labelledby="game-prompt">
@@ -54,7 +55,6 @@
             <div id="game-letters" class="game-letters" role="group" aria-label="Казахские буквы"></div>
             <div class="game-actions">
               <button id="game-check" class="game-button game-primary" type="submit">Проверить</button>
-              <button id="game-next" class="game-button game-secondary" type="button" disabled>Следующее задание</button>
             </div>
           </form>
 
@@ -64,6 +64,7 @@
           </div>
           <p id="game-hint" class="game-hint" role="status" hidden><span id="game-hint-label"></span> <strong id="game-hint-word" lang="kk"></strong></p>
           <p id="game-feedback" class="game-feedback" role="status"></p>
+          <button id="game-next" class="game-button game-primary game-next" type="button" disabled hidden>Следующий вопрос</button>
         </section>
 
         <aside class="game-guide" aria-label="Барыс">

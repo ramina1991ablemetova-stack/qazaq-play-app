@@ -16,7 +16,17 @@
   const next = get("next");
   const storageStatus = get("storage-status");
   const storagePrefix = `qazaq-play.lesson.v1.${page.dataset.learningPage}.`;
-  const officialHosts = new Set(["www.akorda.kz", "www.gov.kz", "adilet.zan.kz", "old.adilet.zan.kz"]);
+  const sourceHosts = new Set([
+    "www.akorda.kz",
+    "www.gov.kz",
+    "adilet.zan.kz",
+    "old.adilet.zan.kz",
+    "e-history.kz",
+    "www.iranicaonline.org",
+    "academic.oup.com",
+    "docs.historyrussia.org",
+    "archive.president.kz",
+  ]);
   const isText = (value) => typeof value === "string" && Boolean(value.trim());
 
   function validSource(source) {
@@ -25,7 +35,7 @@
     }
     try {
       const url = new URL(source.url);
-      return url.protocol === "https:" && !url.username && !url.password && officialHosts.has(url.host);
+      return url.protocol === "https:" && !url.username && !url.password && sourceHosts.has(url.host);
     } catch {
       return false;
     }
@@ -33,6 +43,7 @@
 
   function validQuestion(question) {
     if (!isText(question?.id) || !isText(question.topic) || !isText(question.prompt) ||
+        (question.quietFeedback !== undefined && typeof question.quietFeedback !== "boolean") ||
         !isText(question.association) || !validSource(question.source) ||
         !Array.isArray(question.explanation) || !question.explanation.length || !question.explanation.every(isText) ||
         !Array.isArray(question.options) || question.options.length < 2) {
@@ -122,11 +133,14 @@
 
     function resetFeedback() {
       feedback.hidden = true;
+      retry.hidden = true;
+      next.hidden = true;
       delete feedback.dataset.result;
     }
 
     function showQuestion(question) {
       currentQuestion = question;
+      feedback.toggleAttribute("data-quiet-feedback", question.quietFeedback === true);
       get("topic").textContent = question.topic;
       get("question").textContent = question.prompt;
       const source = get("source");
@@ -151,7 +165,14 @@
 
     function renderProgress() {
       const completedCount = questions.filter((question) => completed.has(question.id)).length;
-      get("progress").textContent = `Выполнено: ${completedCount} из ${questions.length}`;
+      get("total").textContent = questions.length;
+      get("completed").textContent = completedCount;
+      get("remaining").textContent = questions.length - completedCount;
+      get("errors").textContent = mistakes.length;
+      get("percent").textContent = `${Math.floor(completedCount * 100 / questions.length)}%`;
+      const progress = get("progress");
+      progress.max = questions.length;
+      progress.value = completedCount;
       get("history-title").textContent = `Мои ошибки (${mistakes.length})`;
       get("history-empty").hidden = mistakes.length > 0;
       get("history").replaceChildren(...mistakes.map((attempt) => {
@@ -201,7 +222,8 @@
         mistakes.push(attempt);
       }
 
-      result.textContent = correct ? "Отлично, правильный ответ!" : "Давай разберёмся вместе";
+      const correctHeading = currentQuestion.quietFeedback ? "Ответ верный" : "Отлично, правильный ответ!";
+      result.textContent = correct ? correctHeading : "Давай разберёмся вместе";
       get("reason").textContent = option.feedback;
       get("explanation").replaceChildren(...currentQuestion.explanation.map((text) => {
         const item = document.createElement("li");
@@ -240,5 +262,6 @@
 
   loadQuestions().then(startLesson).catch(() => {
     loading.textContent = "Не удалось загрузить урок. Обнови страницу и попробуй снова.";
+    loading.classList.add("study-notice");
   });
 })();

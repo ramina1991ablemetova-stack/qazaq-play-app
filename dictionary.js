@@ -25,6 +25,7 @@
     if (!Array.isArray(entries) || entries.length === 0 || !entries.every((entry) =>
       validId(entry?.id) &&
       typeof entry.kazakh === "string" && normalize(entry.kazakh) &&
+      (entry.explanation === undefined || typeof entry.explanation === "string") &&
       Array.isArray(entry.translationsRu) && entry.translationsRu.length > 0 &&
       entry.translationsRu.every((translation) => typeof translation === "string" && normalize(translation))
     ) || new Set(entries.map((entry) => entry.id)).size !== entries.length) {
@@ -58,13 +59,16 @@
 
   function startGame(entries) {
     const choices = new Map();
+    const entriesByAnswer = new Map();
     for (const entry of entries) {
+      const normalizedAnswer = normalize(entry.kazakh);
+      entriesByAnswer.set(normalizedAnswer, entry);
       for (const prompt of entry.translationsRu) {
         const key = normalize(prompt);
         if (!choices.has(key)) {
-          choices.set(key, new Set());
+          choices.set(key, new Map());
         }
-        choices.get(key).add(normalize(entry.kazakh));
+        choices.get(key).set(normalizedAnswer, entry);
       }
     }
 
@@ -120,6 +124,7 @@
       get("game-completed").textContent = count;
       get("game-remaining").textContent = entries.length - count;
       get("game-errors").textContent = state.errors.length;
+      get("game-percent").textContent = `${Math.floor(count * 100 / entries.length)}%`;
       get("game-hints").textContent = state.hints;
       const progress = get("game-progress");
       progress.max = entries.length;
@@ -173,6 +178,7 @@
         button.disabled = locked;
       }
       next.disabled = !solved || !firstUnfinished();
+      next.hidden = next.disabled;
     }
 
     function renderTurn() {
@@ -186,7 +192,7 @@
       if (finished) {
         showFeedback("Барыс: Молодец! Ты справился со всеми заданиями.", "success");
       } else if (completed.has(task.id)) {
-        showFeedback("Барыс: Верно! Можно перейти к следующему заданию.", "success");
+        showFeedback("Барыс: Верно! Можно перейти к следующему вопросу.", "success");
       } else {
         showFeedback("", "");
       }
@@ -214,28 +220,35 @@
       }
       const written = answer.value;
       const normalized = normalize(written);
-      if (!written.trim()) {
-        showFeedback("Введи перевод, чтобы проверить ответ.", "error");
+      if (!normalized) {
+        showFeedback("Введи перевод, чтобы проверить ответ.", "warning");
         answer.focus();
         return;
       }
 
       state.currentId = task.id;
-      if (choices.get(normalize(task.translationsRu[0])).has(normalized)) {
+      const accepted = choices.get(normalize(task.translationsRu[0])).get(normalized);
+      if (accepted) {
         completed.add(task.id);
         state.completedIds = [...completed];
         hint.hidden = true;
+        const note = accepted.explanation ? ` ${accepted.explanation}` : "";
         if (firstUnfinished()) {
-          showFeedback("Барыс: Отлично! Перевод верный.", "success");
+          showFeedback(`Барыс: Верно!${note}`, "success");
           setControls();
           next.focus();
         } else {
           renderTurn();
+          showFeedback(`Барыс: Все задания выполнены!${note}`, "success");
           prompt.focus();
         }
       } else {
         state.errors.push({ word: task.kazakh, answer: written });
-        showFeedback("Пока неверно. Попробуй ещё раз!", "error");
+        const known = entriesByAnswer.get(normalized);
+        const reason = known
+          ? `У «${known.kazakh}» в словаре игры другой перевод: «${known.translationsRu[0]}».`
+          : "Такого варианта нет в словаре этого задания. Проверь написание или возьми подсказку.";
+        showFeedback(`Барыс: ${reason} Попробуй ещё раз!`, "error");
         renderHistory();
         answer.focus();
       }
@@ -298,5 +311,6 @@
 
   loadDictionary().then(startGame).catch(() => {
     status.textContent = "Не удалось загрузить задания. Обнови страницу и попробуй снова.";
+    status.classList.replace("game-status", "study-notice");
   });
 })();

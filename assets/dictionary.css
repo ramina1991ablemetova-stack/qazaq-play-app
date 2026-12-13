@@ -1,6 +1,6 @@
 .dictionary-page {
-  background: radial-gradient(ellipse at top, #59223f, transparent 55rem), #2e1426;
-  color: #fff5f8;
+  background: radial-gradient(ellipse at top, #fbf0f4, transparent 55rem), var(--app-bg);
+  color: var(--app-ink);
 }
 
 .dictionary-header {
@@ -19,7 +19,7 @@
 }
 
 .dictionary-brand span {
-  color: #ffadbe;
+  color: var(--app-accent);
 }
 
 .dictionary-back {
@@ -27,9 +27,10 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.66rem 0.9rem;
-  border: 1px solid #c9778d;
+  border: 1px solid var(--study-progress-line);
   border-radius: 0.75rem;
-  background: #481a31;
+  background: var(--study-progress-surface);
+  color: var(--study-progress-ink);
   font-size: 0.875rem;
   font-weight: 680;
 }
@@ -40,7 +41,7 @@
 }
 
 .dictionary-back:hover {
-  background: #64233c;
+  background: #dbc8ec;
 }
 
 .dictionary-main {
@@ -52,7 +53,7 @@
 }
 
 .game-world {
-  color: #ffb4c9;
+  color: var(--app-muted);
   font-size: 0.82rem;
   font-weight: 730;
   letter-spacing: 0.015em;
@@ -68,65 +69,20 @@
 
 .game-status {
   margin-block: 0.55rem;
-  color: #ffe0e9;
+  color: var(--app-muted);
 }
 
 .game-summary,
 .game-board,
 .game-history {
-  border: 1px solid #c9768e;
+  border: 1px solid var(--app-line);
   border-radius: 1.25rem;
-  background: linear-gradient(150deg, #552039, #361229);
-  box-shadow: 0 0.7rem 1.8rem #23091955;
+  background: var(--app-paper);
+  box-shadow: 0 .5rem 1.4rem #4a35511d;
 }
 
 .game-summary {
   padding: clamp(0.75rem, 2vw, 1.1rem);
-}
-
-.game-counters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: 0.55rem;
-}
-
-.game-counters > div {
-  padding: 0.55rem 0.7rem;
-  border-radius: 0.7rem;
-  background: #331329;
-}
-
-.game-counters dt {
-  color: #fbd6e3;
-  font-size: 0.79rem;
-  line-height: 1.3;
-}
-
-.game-counters dd {
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-  font-weight: 750;
-}
-
-.game-progress {
-  display: block;
-  width: 100%;
-  height: 0.65rem;
-  overflow: hidden;
-  margin-top: 0.8rem;
-  border: 0;
-  border-radius: 999px;
-  background: #2b1022;
-  accent-color: #ff94ae;
-}
-
-.game-progress::-webkit-progress-bar {
-  border-radius: 999px;
-  background: #2b1022;
-}
-
-.game-progress::-webkit-progress-value {
-  border-radius: 999px;
-  background: linear-gradient(90deg, #f8699e, #ffb179);
 }
 
 .game-layout {
@@ -165,10 +121,10 @@
   min-width: 0;
   min-height: 3rem;
   padding: 0.65rem 0.85rem;
-  border: 1px solid #d18ba2;
+  border: 1px solid var(--app-line);
   border-radius: 0.7rem;
-  background: #2a0d20;
-  color: #fff5f8;
+  background: #fffcff;
+  color: var(--app-ink);
   font-size: 1.1rem;
 }
 
@@ -183,10 +139,10 @@
 .game-letters button {
   min-width: 2.5rem;
   min-height: 2.5rem;
-  border: 1px solid #c9768e;
+  border: 1px solid var(--study-progress-line);
   border-radius: 0.65rem;
-  background: #4b1a33;
-  color: #fff2f6;
+  background: #f5eef8;
+  color: var(--app-ink);
   font-size: 1.1rem;
   font-weight: 720;
 }
@@ -198,36 +154,36 @@
 .game-hint-controls {
   margin-top: 0.85rem;
   padding-top: 0.8rem;
-  border-top: 1px solid #c9768e88;
+  border-top: 1px solid #cdbbd7;
 }
 
 .game-button {
   min-height: 2.75rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid #d4869b;
+  border: 1px solid var(--study-progress-line);
   border-radius: 0.7rem;
   font-size: 0.86rem;
   font-weight: 700;
 }
 
 .game-primary {
-  border-color: #ffb7c9;
-  background: linear-gradient(120deg, #ffb7c9, #f985a8);
-  color: #391120;
+  border-color: var(--study-progress-line);
+  background: var(--study-progress-surface);
+  color: var(--study-progress-ink);
 }
 
 .game-secondary {
-  background: #4b1a33;
-  color: #fff1f5;
+  background: #f5eef8;
+  color: var(--app-ink);
 }
 
 .game-primary:not(:disabled):hover {
-  background: #ffd3de;
+  background: #dbc8ec;
 }
 
 .game-letters button:not(:disabled):hover,
 .game-secondary:not(:disabled):hover {
-  background: #692344;
+  background: #ebdff2;
 }
 
 .game-button:disabled,
@@ -237,33 +193,50 @@
 }
 
 .game-hint,
-.game-feedback {
+.game-feedback,
+.game-next {
   margin-top: 0.8rem;
+}
+
+.game-hint,
+.game-feedback {
   padding: 0.65rem 0.8rem;
   border-radius: 0.7rem;
   overflow-wrap: anywhere;
 }
 
-.game-hint {
-  border: 1px solid #dbab75;
-  background: #542e28;
-  color: #ffe3b7;
+.game-hint,
+.game-hint-controls .game-button {
+  border: 1px solid var(--study-hint-line);
+  background: var(--study-hint-surface);
+  color: var(--study-hint-ink);
+}
+
+.game-hint-controls .game-button:enabled:hover {
+  background: #d0e1ee;
 }
 
 .game-feedback {
-  background: #351329;
-  color: #fff1f6;
+  background: var(--app-paper);
+  color: var(--app-ink);
 }
 
 .game-feedback[data-state="error"] {
-  border: 1px solid #ff99ad;
-  color: #ffd1de;
+  border: 1px solid var(--study-error-line);
+  background: var(--study-error-surface);
+  color: var(--study-error-ink);
+}
+
+.game-feedback[data-state="warning"] {
+  border: 1px solid var(--study-warning-line);
+  background: var(--study-warning-surface);
+  color: var(--study-warning-ink);
 }
 
 .game-feedback[data-state="success"] {
-  border: 1px solid #ffd397;
-  background: #5a3029;
-  color: #fff2c5;
+  border: 1px solid var(--study-success-line);
+  background: var(--study-success-surface);
+  color: var(--study-success-ink);
   animation: word-game-correct 420ms ease-out;
 }
 
@@ -273,21 +246,24 @@
   justify-items: center;
   min-height: 15rem;
   padding: 1rem;
-  border: 1px solid #d289a0;
+  border: 1px solid var(--study-error-line);
   border-radius: 1.25rem;
   background:
-    linear-gradient(0deg, #300e20 3%, #4b102bbe 68%, #631e404a),
+    linear-gradient(0deg, #f0dce5 3%, #e7c6d479 55%, #ddbdd658),
     url("./words.jpg") 77% center / cover;
 }
 
 .game-guide img {
   width: min(100%, 22rem);
-  filter: drop-shadow(0 0.65rem 0.7rem #220b18);
+  filter: drop-shadow(0 .55rem .6rem #4a355132);
 }
 
 .game-guide p {
   margin-top: 0.25rem;
-  color: #fff1f6;
+  padding: .15rem .55rem;
+  border-radius: .55rem;
+  background: #fbf1f6;
+  color: var(--app-ink);
   font-weight: 740;
 }
 
@@ -305,7 +281,7 @@
 .game-history > p,
 .game-history-list {
   margin-top: 0.6rem;
-  color: #fbd6e3;
+  color: var(--study-error-ink);
 }
 
 .game-history-list > li + li {
@@ -315,7 +291,7 @@
 .game-history-list > li {
   padding: 0.65rem 0.75rem;
   border-radius: 0.65rem;
-  background: #351329;
+  background: var(--study-error-surface);
   overflow-wrap: anywhere;
 }
 
@@ -326,13 +302,13 @@
 }
 
 .dictionary-page :is(button, input, summary, h2):focus-visible {
-  outline: 2px solid #ffd1df;
+  outline: 2px solid var(--app-focus);
   outline-offset: 3px;
 }
 
 @keyframes word-game-correct {
-  from { box-shadow: 0 0 0 0.45rem #ffd08799; }
-  to { box-shadow: 0 0 0 0 #ffd08700; }
+  from { box-shadow: 0 0 0 .2rem #8ea58b46; }
+  to { box-shadow: 0 0 0 .45rem transparent; }
 }
 
 @media (width < 47rem) {

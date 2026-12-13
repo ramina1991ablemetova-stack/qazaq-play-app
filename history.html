@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#322542">
+  <meta name="theme-color" content="#e9dfef">
   <meta name="robots" content="noindex">
   <title>История Казахстана · Qazaq Play</title>
   <link rel="stylesheet" href="assets/styles.css">
@@ -37,11 +37,18 @@
 
     <p id="quiz-loading" role="status">Загружаем урок…</p>
     <div id="quiz-content" class="lesson-content" hidden>
-      <div class="lesson-summary">
-        <span id="quiz-topic"></span>
-        <span id="quiz-progress" role="status"></span>
-      </div>
-      <p id="quiz-storage-status" role="status" hidden></p>
+      <section aria-label="Статистика урока">
+        <dl class="study-counters">
+          <div><dt>Всего вопросов</dt><dd id="quiz-total"></dd></div>
+          <div><dt>Изучено вопросов</dt><dd id="quiz-completed"></dd></div>
+          <div><dt>Осталось вопросов</dt><dd id="quiz-remaining"></dd></div>
+          <div class="study-errors"><dt>Количество ошибок</dt><dd id="quiz-errors"></dd></div>
+          <div><dt>Процент прохождения</dt><dd id="quiz-percent"></dd></div>
+        </dl>
+        <progress id="quiz-progress" class="study-progress" aria-label="Изучено вопросов" max="1" value="0"></progress>
+      </section>
+      <p id="quiz-storage-status" class="study-notice" role="status" hidden></p>
+      <p id="quiz-topic" class="lesson-summary"></p>
 
       <form id="quiz-form">
         <fieldset id="quiz-fieldset">
@@ -60,7 +67,7 @@
           <h2 id="quiz-result" tabindex="-1"></h2>
           <p id="quiz-reason"></p>
           <ul id="quiz-explanation"></ul>
-          <p><strong>Как запомнить:</strong> <span id="quiz-association"></span></p>
+          <p class="lesson-association"><strong>Как запомнить:</strong> <span id="quiz-association"></span></p>
           <button id="quiz-retry" class="lesson-button" type="button" hidden>Попробовать ещё раз</button>
           <button id="quiz-next" class="lesson-button" type="button" hidden>Следующий вопрос</button>
         </div>
